@@ -14,7 +14,7 @@
 [বিল্ড](#build-from-source)
 
 ![Android 5.0+](https://img.shields.io/badge/Android-5.0%2B-006A4E?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.1.3-006A4E)
+![Version](https://img.shields.io/badge/version-2.1.2-006A4E)
 ![License](https://img.shields.io/badge/license-MPL--2.0-D62839)
 ![Language](https://img.shields.io/badge/UI-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-006A4E)
 
