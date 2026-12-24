@@ -185,7 +185,6 @@ data class PendingDownloadPerm(
 class BrowserViewModel(application: Application) : AndroidViewModel(application) {
     companion object {
         const val HOME_ASSET = "file:///android_asset/home.html"
-        const val MAX_TABS = 50
         private const val SITES_REV = 6
         private val OLD_SITE_URLS = setOf(
             "https://www.youtube.com",
@@ -1429,7 +1428,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
             }
 
             val transport = resultMsg?.obj as? WebView.WebViewTransport
-            if (transport != null && view != null && holders.size < MAX_TABS) {
+            if (transport != null && view != null) {
                 activeWebView()?.onPause()
                 val newId = UUID.randomUUID().toString()
                 val childHolder = TabHolder(
@@ -1799,10 +1798,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     // ---- Tab Management ----
 
     fun openTab(url: String?, incognito: Boolean = false) {
-        if (holders.size >= MAX_TABS) {
-            _toastEvents.tryEmit(Lang.t("একসাথে সর্বোচ্চ ") + MAX_TABS + Lang.t(" ট্যাব খোলা যায়"))
-            return
-        }
         performOpenTab(url, incognito)
     }
 
@@ -1830,10 +1825,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     }
 
     private fun performOpenTab(url: String?, incognito: Boolean) {
-        if (holders.size >= MAX_TABS) {
-            _toastEvents.tryEmit(Lang.t("একসাথে সর্বোচ্চ ") + MAX_TABS + Lang.t(" ট্যাব খোলা যায়"))
-            return
-        }
         dismissPendingWebPrompts()
         activeHolder()?.let { cur ->
             cur.webView?.let { w ->
@@ -2875,7 +2866,7 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
                 val activeIdx = prefs.getInt("session_active", 0)
                 val usedIds = HashSet<String>()
                 if (arr.length() > 0) {
-                    for (i in 0 until minOf(arr.length(), MAX_TABS)) {
+                    for (i in 0 until arr.length()) {
                         val o = arr.optJSONObject(i) ?: continue
                         val u = o.optString("u", "home").trim()
                         val t = o.optString("t", "")
