@@ -2131,7 +2131,7 @@ fun UserAgentDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("User-agent") },
+        title = { Text(Lang.t("ইউজার-এজেন্ট")) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -2148,7 +2148,7 @@ fun UserAgentDialog(
                     ) {
                         RadioButton(selected = selected == preset, onClick = null)
                         Spacer(Modifier.width(8.dp))
-                        Text(preset.label, style = MaterialTheme.typography.bodyLarge)
+                        Text(Lang.t(preset.label), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
                 if (selected == UserAgentPreset.CUSTOM) {
@@ -2156,7 +2156,7 @@ fun UserAgentDialog(
                     OutlinedTextField(
                         value = customText,
                         onValueChange = { customText = it },
-                        label = { Text("Custom User-Agent string") },
+                        label = { Text(Lang.t("কাস্টম ইউজার-এজেন্ট লিখুন")) },
                         singleLine = false,
                         maxLines = 3,
                         modifier = Modifier
@@ -2188,7 +2188,7 @@ fun OrientationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Orientation") },
+        title = { Text(Lang.t("স্ক্রিন ঘোরানো")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 OrientationMode.entries.forEach { mode ->
@@ -2202,7 +2202,7 @@ fun OrientationDialog(
                     ) {
                         RadioButton(selected = current == mode, onClick = null)
                         Spacer(Modifier.width(8.dp))
-                        Text(mode.label, style = MaterialTheme.typography.bodyLarge)
+                        Text(Lang.t(mode.label), style = MaterialTheme.typography.bodyLarge)
                     }
                 }
             }
@@ -2337,7 +2337,7 @@ fun CustomizeMenuDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Customize menu") },
+        title = { Text(Lang.t("মেনু সাজান")) },
         text = {
             LazyColumn(
                 modifier = Modifier
@@ -2358,7 +2358,7 @@ fun CustomizeMenuDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = item.id.defaultTitle,
+                                text = Lang.t(item.id.defaultTitle),
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.weight(1f),
                                 maxLines = 1,
@@ -2378,7 +2378,7 @@ fun CustomizeMenuDialog(
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_keyboard_arrow_up),
-                                    contentDescription = "Move up",
+                                    contentDescription = Lang.t("উপরে নিন"),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -2396,7 +2396,7 @@ fun CustomizeMenuDialog(
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_keyboard_arrow_down),
-                                    contentDescription = "Move down",
+                                    contentDescription = Lang.t("নিচে নিন"),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -2583,12 +2583,12 @@ fun PageStatsDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     StatBox(
-                        label = Lang.t("Links"),
+                        label = Lang.t("লিংক"),
                         value = stats.links.toString(),
                         modifier = Modifier.weight(1f)
                     )
                     StatBox(
-                        label = Lang.t("Images"),
+                        label = Lang.t("ছবি"),
                         value = stats.images.toString(),
                         modifier = Modifier.weight(1f)
                     )

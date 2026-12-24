@@ -365,11 +365,11 @@ fun SettingsScreen(
                         SectionDivider()
                         SettingsRow(
                             iconRes = R.drawable.ic_language,
-                            title = "অ্যাপের ভাষা",
-                            subtitle = "বাংলা (নির্ধারিত)",
+                            title = Lang.t("অ্যাপের ভাষা"),
+                            subtitle = Lang.currentLanguage().nativeName,
                             tag = "settings_language_row",
-                            trailingChevron = false,
-                            onClick = { }
+                            trailingChevron = true,
+                            onClick = { showLangDialog = true }
                         )
                         SectionDivider()
                         SettingsSwitchRow(
@@ -2012,98 +2012,54 @@ private fun AppLanguagePickerDialog(
     onDismiss: () -> Unit
 ) {
     val cs = MaterialTheme.colorScheme
-    var query by remember { mutableStateOf("") }
-    val filtered: List<AppLanguage> = remember(query) {
-        val q = query.trim().lowercase(Locale.ROOT)
-        if (q.isEmpty()) {
-            Lang.supportedLanguages
-        } else {
-            Lang.supportedLanguages.filter { lang ->
-                lang.nativeName.lowercase(Locale.ROOT).contains(q) ||
-                    lang.englishName.lowercase(Locale.ROOT).contains(q) ||
-                    lang.code.lowercase(Locale.ROOT).startsWith(q)
-            }
-        }
-    }
-
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(Lang.t("অ্যাপের ভাষা")) },
         text = {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    placeholder = { Text(Lang.t("ভাষা খুঁজুন")) },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("lang_search_input")
-                )
-                Spacer(Modifier.height(10.dp))
-                if (filtered.isEmpty()) {
-                    Box(
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Lang.supportedLanguages.forEach { lang ->
+                    val isSelected = lang.code == selectedCode
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(160.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = Lang.t("কোনো ভাষা পাওয়া যায়নি"),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = cs.onSurfaceVariant
-                        )
-                    }
-                } else {
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(340.dp),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
-                        items(filtered, key = { it.code }) { lang ->
-                            val isSelected = lang.code == selectedCode
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(
-                                        if (isSelected) {
-                                            cs.primaryContainer.copy(alpha = 0.45f)
-                                        } else {
-                                            Color.Transparent
-                                        }
-                                    )
-                                    .clickable { onSelect(lang.code) }
-                                    .padding(horizontal = 8.dp, vertical = 6.dp)
-                                    .testTag("lang_option_${lang.code}"),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                RadioButton(
-                                    selected = isSelected,
-                                    onClick = null
-                                )
-                                Spacer(Modifier.width(10.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = lang.nativeName,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    if (lang.englishName != lang.nativeName) {
-                                        Text(
-                                            text = lang.englishName,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = cs.onSurfaceVariant,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
+                            .heightIn(min = 52.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(
+                                if (isSelected) {
+                                    cs.primaryContainer.copy(alpha = 0.55f)
+                                } else {
+                                    cs.surfaceContainerLow
                                 }
+                            )
+                            .clickable { onSelect(lang.code) }
+                            .padding(horizontal = 10.dp, vertical = 8.dp)
+                            .testTag("lang_option_${lang.code}"),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = isSelected,
+                            onClick = null
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = lang.nativeName,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (lang.englishName != lang.nativeName) {
+                                Text(
+                                    text = lang.englishName,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = cs.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
                     }

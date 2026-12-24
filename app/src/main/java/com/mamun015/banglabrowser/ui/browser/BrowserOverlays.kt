@@ -947,7 +947,7 @@ fun MainMenuSheet(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_customize_grid),
-                            contentDescription = Lang.t("Customize menu"),
+                            contentDescription = Lang.t("মেনু সাজান"),
                             tint = cs.onSurface,
                             modifier = Modifier.size(19.dp)
                         )
@@ -968,7 +968,7 @@ fun MainMenuSheet(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_exit_power),
-                            contentDescription = "Exit browser",
+                            contentDescription = Lang.t("ব্রাউজার বন্ধ করুন"),
                             tint = cs.onErrorContainer,
                             modifier = Modifier.size(19.dp)
                         )
@@ -1072,14 +1072,14 @@ private fun ToolsHubContent(
             BrowserToolId.READER_MODE,
             R.drawable.ic_reader,
             Lang.t("রিডার মোড"),
-            "Clean distraction-free article view",
+            Lang.t("বিজ্ঞাপনমুক্ত পরিষ্কার আর্টিকেল ভিউ"),
             enabled = isRealPage
         ),
         ToolEntry(
             BrowserToolId.PLAY_VIDEO,
             R.drawable.ic_play_circle,
             Lang.t("প্লেয়ারে চালান"),
-            "Watch page media in built-in player",
+            Lang.t("পেজের ভিডিও বিল্ট-ইন প্লেয়ারে দেখুন"),
             enabled = isRealPage
         ),
         ToolEntry(
@@ -1093,7 +1093,7 @@ private fun ToolsHubContent(
             BrowserToolId.PRINT_PAGE,
             R.drawable.ic_print,
             Lang.t("প্রিন্ট"),
-            "Print webpage or export as PDF",
+            Lang.t("ওয়েবপেজ প্রিন্ট করুন বা PDF হিসেবে সেভ করুন"),
             enabled = isRealPage
         )
     )
@@ -1139,19 +1139,19 @@ private fun ToolsHubContent(
             BrowserToolId.SCROLL_TOP,
             R.drawable.ic_keyboard_arrow_up,
             Lang.t("একদম উপরে যান"),
-            "Smooth scroll to top of page"
+            Lang.t("পেজের একদম উপরে দ্রুত যান")
         ),
         ToolEntry(
             BrowserToolId.SCROLL_BOTTOM,
             R.drawable.ic_keyboard_arrow_down,
             Lang.t("একদম নিচে যান"),
-            "Smooth scroll to bottom of page"
+            Lang.t("পেজের একদম নিচে দ্রুত যান")
         ),
         ToolEntry(
             BrowserToolId.REOPEN_TAB,
             R.drawable.ic_undo,
             Lang.t("বন্ধ ট্যাব ফিরিয়ে আনুন"),
-            "Restore your recently closed tab",
+            Lang.t("সাম্প্রতিক বন্ধ করা ট্যাব আবার খুলুন"),
             enabled = canReopenClosedTab
         ),
         ToolEntry(
@@ -1165,7 +1165,7 @@ private fun ToolsHubContent(
             BrowserToolId.CLEAR_SITE_COOKIES,
             R.drawable.ic_cookie,
             Lang.t("এই সাইটের কুকি মুছুন"),
-            "Clear cookies for current site only",
+            Lang.t("শুধু বর্তমান সাইটের কুকি মুছে ফেলুন"),
             enabled = isRealPage
         )
     )
@@ -1368,7 +1368,7 @@ private fun menuVisualFor(
     activeExtensionsCount: Int,
     isDefaultBrowser: Boolean
 ): MenuTileVisual = when (id) {
-    MenuActionId.NIGHT_MODE -> MenuTileVisual(R.drawable.ic_dark_mode, Lang.t("Night mode"), isDarkTheme, true)
+    MenuActionId.NIGHT_MODE -> MenuTileVisual(R.drawable.ic_dark_mode, Lang.t("রাতের মোড"), isDarkTheme, true)
     MenuActionId.BOOKMARKS -> MenuTileVisual(R.drawable.ic_star_border, Lang.t("বুকমার্ক"), false, true)
     MenuActionId.HISTORY -> MenuTileVisual(R.drawable.ic_history, Lang.t("ইতিহাস"), false, true)
     MenuActionId.DOWNLOADS -> MenuTileVisual(
@@ -1378,11 +1378,11 @@ private fun menuVisualFor(
         true,
         if (activeDownloadCount > 0) activeDownloadCount.toString() else null
     )
-    MenuActionId.INCOGNITO -> MenuTileVisual(R.drawable.ic_incognito, Lang.t("Incognito mode"), isIncognito, true)
+    MenuActionId.INCOGNITO -> MenuTileVisual(R.drawable.ic_incognito, Lang.t("প্রাইভেট মোড"), isIncognito, true)
     MenuActionId.SHARE -> MenuTileVisual(R.drawable.ic_share, Lang.t("শেয়ার"), false, isRealPage)
     MenuActionId.ADD_BOOKMARK -> MenuTileVisual(
         if (isBookmarked) R.drawable.ic_star else R.drawable.ic_bookmark_add,
-        Lang.t("Add bookmark"),
+        Lang.t("বুকমার্ক যোগ"),
         isBookmarked,
         isRealPage
     )
@@ -1398,31 +1398,31 @@ private fun menuVisualFor(
 
     MenuActionId.FIND_IN_PAGE -> MenuTileVisual(R.drawable.ic_find_in_page, Lang.t("পেজে খুঁজুন"), false, true)
     MenuActionId.SAVE_PAGE -> MenuTileVisual(R.drawable.ic_save, Lang.t("সেভ"), false, isRealPage)
-    MenuActionId.SAVED_PAGES -> MenuTileVisual(R.drawable.ic_layers, Lang.t("Saved pages"), false, true)
+    MenuActionId.SAVED_PAGES -> MenuTileVisual(R.drawable.ic_layers, Lang.t("সেভ করা পেজ"), false, true)
     MenuActionId.TRANSLATE -> MenuTileVisual(R.drawable.ic_translate, Lang.t("অনুবাদ"), false, isRealPage)
-    MenuActionId.VIEW_SOURCE -> MenuTileVisual(R.drawable.ic_code, Lang.t("View source"), false, isRealPage)
+    MenuActionId.VIEW_SOURCE -> MenuTileVisual(R.drawable.ic_code, Lang.t("সোর্স কোড"), false, isRealPage)
     MenuActionId.FULLSCREEN -> MenuTileVisual(
         if (isFullscreen) R.drawable.ic_fullscreen_exit else R.drawable.ic_fullscreen,
-        Lang.t("Full-screen"),
+        Lang.t("ফুল-স্ক্রিন"),
         isFullscreen,
         true
     )
-    MenuActionId.SHOW_IMAGES -> MenuTileVisual(R.drawable.ic_image, Lang.t("Show images"), imagesEnabled, true)
-    MenuActionId.RESOURCE_SNIFFER -> MenuTileVisual(R.drawable.ic_resource_sniffer, Lang.t("Resource sniffer"), false, true)
-    MenuActionId.USER_AGENT -> MenuTileVisual(R.drawable.ic_user_agent, Lang.t("User-agent"), desktopMode, true)
-    MenuActionId.NETWORK_LOG -> MenuTileVisual(R.drawable.ic_network_log, Lang.t("Network log"), false, true)
+    MenuActionId.SHOW_IMAGES -> MenuTileVisual(R.drawable.ic_image, Lang.t("ছবি দেখান"), imagesEnabled, true)
+    MenuActionId.RESOURCE_SNIFFER -> MenuTileVisual(R.drawable.ic_resource_sniffer, Lang.t("মিডিয়া স্নিফার"), false, true)
+    MenuActionId.USER_AGENT -> MenuTileVisual(R.drawable.ic_user_agent, Lang.t("ইউজার-এজেন্ট"), desktopMode, true)
+    MenuActionId.NETWORK_LOG -> MenuTileVisual(R.drawable.ic_network_log, Lang.t("নেটওয়ার্ক লগ"), false, true)
 
-    MenuActionId.SCAN_QR -> MenuTileVisual(R.drawable.ic_qr_scanner, Lang.t("Scan QR code"), false, true)
-    MenuActionId.ADD_TO_HOME -> MenuTileVisual(R.drawable.ic_add_to_home, Lang.t("Add to home screen"), false, isRealPage)
-    MenuActionId.READ_ALOUD -> MenuTileVisual(R.drawable.ic_read_aloud, Lang.t("Read aloud"), readAloudActive, isRealPage)
+    MenuActionId.SCAN_QR -> MenuTileVisual(R.drawable.ic_qr_scanner, Lang.t("QR স্ক্যান"), false, true)
+    MenuActionId.ADD_TO_HOME -> MenuTileVisual(R.drawable.ic_add_to_home, Lang.t("হোমে যোগ"), false, isRealPage)
+    MenuActionId.READ_ALOUD -> MenuTileVisual(R.drawable.ic_read_aloud, Lang.t("পড়ে শোনান"), readAloudActive, isRealPage)
     MenuActionId.AI_ASSISTANT -> MenuTileVisual(R.drawable.ic_ai_assistant, Lang.t("এআই"), isAiReady, true)
-    MenuActionId.ORIENTATION -> MenuTileVisual(R.drawable.ic_screen_rotation, Lang.t("Orientation"), false, true)
-    MenuActionId.AD_BLOCKING -> MenuTileVisual(R.drawable.ic_block, Lang.t("Ad blocking"), adBlockEnabled, true)
-    MenuActionId.MARK_AS_AD -> MenuTileVisual(R.drawable.ic_ad_mark, Lang.t("Mark as ad"), markAdActive, isRealPage)
+    MenuActionId.ORIENTATION -> MenuTileVisual(R.drawable.ic_screen_rotation, Lang.t("স্ক্রিন ঘোরানো"), false, true)
+    MenuActionId.AD_BLOCKING -> MenuTileVisual(R.drawable.ic_block, Lang.t("অ্যাড ব্লক"), adBlockEnabled, true)
+    MenuActionId.MARK_AS_AD -> MenuTileVisual(R.drawable.ic_ad_mark, Lang.t("বিজ্ঞাপন চিহ্নিত"), markAdActive, isRealPage)
     MenuActionId.TEXT_SIZE -> MenuTileVisual(R.drawable.ic_text_size, Lang.t("লেখার আকার"), false, true)
-    MenuActionId.CLEAR_DATA -> MenuTileVisual(R.drawable.ic_delete, Lang.t("Clear data"), false, true)
+    MenuActionId.CLEAR_DATA -> MenuTileVisual(R.drawable.ic_delete, Lang.t("ডেটা মুছুন"), false, true)
     MenuActionId.DEFAULT_BROWSER -> MenuTileVisual(R.drawable.ic_public, Lang.t("ডিফল্ট ব্রাউজার"), isDefaultBrowser, true)
-    MenuActionId.CUSTOMIZE_MENU -> MenuTileVisual(R.drawable.ic_customize_grid, Lang.t("Customize menu"), false, true)
+    MenuActionId.CUSTOMIZE_MENU -> MenuTileVisual(R.drawable.ic_customize_grid, Lang.t("মেনু সাজান"), false, true)
 }
 
 @Composable
@@ -2320,11 +2320,11 @@ fun SavedPagesSheet(
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 24.dp)
         ) {
-            Text("${Lang.t("Saved pages")} (${pages.size})", style = MaterialTheme.typography.titleLarge)
+            Text("${Lang.t("সেভ করা পেজ")} (${pages.size})", style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.height(10.dp))
             if (pages.isEmpty()) {
                 Text(
-                    text = Lang.t("No saved offline pages yet.\nUse Save in the Tools menu to save a webpage for offline reading."),
+                    text = Lang.t("এখনো কোনো সেভ করা অফলাইন পেজ নেই।\nঅফলাইনে পড়তে মেনু থেকে 'সেভ' ব্যবহার করুন।"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 32.dp)
@@ -2392,7 +2392,7 @@ fun ResourceSnifferSheet(
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 24.dp)
         ) {
-            Text("${Lang.t("Resource sniffer")} (${items.size})", style = MaterialTheme.typography.titleLarge)
+            Text("${Lang.t("মিডিয়া স্নিফার")} (${items.size})", style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.height(8.dp))
             Row(
                 modifier = Modifier
@@ -2401,12 +2401,12 @@ fun ResourceSnifferSheet(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 listOf(
-                    "all" to "All",
-                    "video" to "Video",
-                    "audio" to "Audio",
-                    "image" to "Images",
-                    "doc" to "Files",
-                    "script" to "Scripts"
+                    "all" to Lang.t("সব"),
+                    "video" to Lang.t("ভিডিও"),
+                    "audio" to Lang.t("অডিও"),
+                    "image" to Lang.t("ছবি"),
+                    "doc" to Lang.t("ফাইল"),
+                    "script" to Lang.t("স্ক্রিপ্ট")
                 ).forEach { (key, label) ->
                     FilterChip(
                         selected = filter == key,
@@ -2418,7 +2418,7 @@ fun ResourceSnifferSheet(
             Spacer(modifier = Modifier.height(8.dp))
             if (filtered.isEmpty()) {
                 Text(
-                    text = Lang.t("No matching resources detected on this page."),
+                    text = Lang.t("এই পেজে কোনো ম্যাচিং রিসোর্স পাওয়া যায়নি।"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 32.dp)
@@ -2509,7 +2509,7 @@ fun NetworkLogSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("${Lang.t("Network log")} (${logs.size})", style = MaterialTheme.typography.titleLarge)
+                Text("${Lang.t("নেটওয়ার্ক লগ")} (${logs.size})", style = MaterialTheme.typography.titleLarge)
                 if (logs.isNotEmpty()) {
                     TextButton(onClick = onClear) {
                         Text(Lang.t("সব মুছুন"))
@@ -2519,7 +2519,7 @@ fun NetworkLogSheet(
             Spacer(modifier = Modifier.height(8.dp))
             if (logs.isEmpty()) {
                 Text(
-                    text = Lang.t("No network requests recorded on this tab yet."),
+                    text = Lang.t("এই ট্যাবে এখনো কোনো নেটওয়ার্ক রিকোয়েস্ট রেকর্ড হয়নি।"),
                     style = MaterialTheme.typography.bodyMedium,
                     color = cs.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 32.dp)

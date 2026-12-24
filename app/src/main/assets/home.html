@@ -214,16 +214,16 @@
       <div class="brand-row">
         <img class="logo" src="icon.png" alt="বাংলা ব্রাউজার" id="logo">
         <div>
-          <h1>বাংলা ব্রাউজার</h1>
+          <h1 id="brandTitle">বাংলা ব্রাউজার</h1>
           <p class="date" id="todayDate"></p>
         </div>
       </div>
-      <span class="ver-pill">সংস্করণ <span data-ver>2.1.2</span></span>
+      <span class="ver-pill"><span id="verLabel">সংস্করণ</span> <span data-ver>2.1.2</span></span>
     </div>
     <div class="greeting">
       <div>
         <strong id="greetTitle">স্বাগতম!</strong>
-        <span><i class="live-dot"></i>যেকোনো ইংরেজি পেজ নিজে থেকেই বাংলায় অনূদিত হবে</span>
+        <span><i class="live-dot"></i><span id="autoTransHint">যেকোনো ইংরেজি পেজ নিজে থেকেই বাংলায় অনূদিত হবে</span></span>
       </div>
     </div>
   </section>
@@ -246,40 +246,90 @@
   </div>
 
   <div class="sec-head">
-    <h2>প্রিয় সাইটসমূহ</h2>
-    <small>চেপে ধরে সাজান</small>
+    <h2 id="sitesHeading">প্রিয় সাইটসমূহ</h2>
+    <small id="sitesHint">চেপে ধরে সাজান</small>
   </div>
   <div class="tiles" id="tiles">
     <p class="empty" id="noSites">এখনো কোনো সাইট নেই। নিচের + চেপে যোগ করুন।</p>
   </div>
 
   <div class="sec-head">
-    <h2>সাম্প্রতিক ভিজিট</h2>
-    <small>আপনার ডিভাইসেই সংরক্ষিত</small>
+    <h2 id="recentHeading">সাম্প্রতিক ভিজিট</h2>
+    <small id="recentHint">আপনার ডিভাইসেই সংরক্ষিত</small>
   </div>
   <div class="recent" id="recent">
     <p class="empty" id="empty">এখনো কোনো ইতিহাস নেই। উপরে সার্চ করে ব্রাউজিং শুরু করুন।</p>
   </div>
 
-  <footer>
+  <footer id="footerLine">
     <b>বাংলা ব্রাউজার</b> <b data-ver>2.1.2</b> · দ্রুত, নিরাপদ ও ওপেন সোর্স
   </footer>
 </div>
 
 <script>
+  var IS_EN = /[&#]lang=en(?:&|$)/.test(location.hash || "");
   var BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
   function toBnNum(s){
-    return String(s).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; });
+    return IS_EN ? String(s) : String(s).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; });
+  }
+
+  function applyLocale(){
+    IS_EN = /[&#]lang=en(?:&|$)/.test(location.hash || "");
+    document.documentElement.lang = IS_EN ? "en" : "bn";
+    document.title = IS_EN ? "Bangla Browser — Home" : "বাংলা ব্রাউজার — হোম";
+    var bt = document.getElementById("brandTitle");
+    if (bt) bt.textContent = IS_EN ? "Bangla Browser" : "বাংলা ব্রাউজার";
+    var vl = document.getElementById("verLabel");
+    if (vl) vl.textContent = IS_EN ? "Version" : "সংস্করণ";
+    var ah = document.getElementById("autoTransHint");
+    if (ah) ah.textContent = IS_EN ? "Foreign pages auto-translate into Bengali" : "যেকোনো ইংরেজি পেজ নিজে থেকেই বাংলায় অনূদিত হবে";
+    var sh = document.getElementById("sitesHeading");
+    if (sh) sh.textContent = IS_EN ? "Top sites" : "প্রিয় সাইটসমূহ";
+    var shint = document.getElementById("sitesHint");
+    if (shint) shint.textContent = IS_EN ? "Hold & drag to sort" : "চেপে ধরে সাজান";
+    var ns = document.getElementById("noSites");
+    if (ns) ns.textContent = IS_EN ? "No sites yet. Tap + to add one." : "এখনো কোনো সাইট নেই। নিচের + চেপে যোগ করুন।";
+    var rh = document.getElementById("recentHeading");
+    if (rh) rh.textContent = IS_EN ? "Recent visits" : "সাম্প্রতিক ভিজিট";
+    var rhint = document.getElementById("recentHint");
+    if (rhint) rhint.textContent = IS_EN ? "Stored privately on your device" : "আপনার ডিভাইসেই সংরক্ষিত";
+    var em = document.getElementById("empty");
+    if (em) em.textContent = IS_EN ? "No history yet. Search above to get started." : "এখনো কোনো ইতিহাস নেই। উপরে সার্চ করে ব্রাউজিং শুরু করুন।";
+    var ft = document.getElementById("footerLine");
+    if (ft) ft.innerHTML = IS_EN
+      ? '<b>Bangla Browser</b> <b data-ver>' + VER + '</b> · Fast, private & open source'
+      : '<b>বাংলা ব্রাউজার</b> <b data-ver>' + toBnNum(VER) + '</b> · দ্রুত, নিরাপদ ও ওপেন সোর্স';
+    var engMap = IS_EN ? {
+      google_ai: "✦ Google AI", google: "Google", duckduckgo: "DuckDuckGo",
+      youtube: "YouTube", wikipedia: "Wikipedia BN", bing: "Bing"
+    } : {
+      google_ai: "✦ গুগল এআই", google: "গুগল", duckduckgo: "ডাকডাকগো",
+      youtube: "ইউটিউব", wikipedia: "উইকিপিডিয়া বাংলা", bing: "বিং"
+    };
+    var engs = document.querySelectorAll("#engines .eng");
+    for (var i = 0; i < engs.length; i++) {
+      var k = engs[i].getAttribute("data-eng");
+      if (engMap[k]) engs[i].textContent = engMap[k];
+    }
+    paintHeaderMeta();
+    paintVer();
+    syncSearchBarMode();
   }
 
   function paintHeaderMeta(){
     var now = new Date();
     var h = now.getHours();
-    var g = h < 5 ? 'শুভ রাত্রি!' : h < 12 ? 'শুভ সকাল!' : h < 16 ? 'শুভ দুপুর!' : h < 19 ? 'শুভ বিকেল!' : 'শুভ সন্ধ্যা!';
+    var g = IS_EN
+      ? (h < 5 ? 'Good night!' : h < 12 ? 'Good morning!' : h < 16 ? 'Good afternoon!' : h < 19 ? 'Good evening!' : 'Good evening!')
+      : (h < 5 ? 'শুভ রাত্রি!' : h < 12 ? 'শুভ সকাল!' : h < 16 ? 'শুভ দুপুর!' : h < 19 ? 'শুভ বিকেল!' : 'শুভ সন্ধ্যা!');
     var gt = document.getElementById('greetTitle');
     if (gt) gt.textContent = g;
-    var days = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
-    var months = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    var days = IS_EN
+      ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+      : ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+    var months = IS_EN
+      ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+      : ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
     var dt = document.getElementById('todayDate');
     if (dt) dt.textContent = days[now.getDay()] + ', ' + toBnNum(now.getDate()) + ' ' + months[now.getMonth()] + ' ' + toBnNum(now.getFullYear());
   }
@@ -346,15 +396,15 @@
     var qEl = document.getElementById("q");
     var btn = document.getElementById("searchBtn");
     var isAi = SELECTED_ENGINE === "google_ai";
-    if (qEl) qEl.setAttribute("placeholder", isAi ? "গুগল এআইকে যেকোনো প্রশ্ন করুন…" : "বাংলা বা ইংরেজিতে খুঁজুন বা ঠিকানা লিখুন");
-    if (btn) btn.textContent = isAi ? "এআই খুঁজুন" : "খুঁজুন";
+    if (qEl) qEl.setAttribute("placeholder", IS_EN
+      ? (isAi ? "Ask Google AI anything…" : "Search or enter website address")
+      : (isAi ? "গুগল এআইকে যেকোনো প্রশ্ন করুন…" : "বাংলা বা ইংরেজিতে খুঁজুন বা ঠিকানা লিখুন"));
+    if (btn) btn.textContent = IS_EN ? (isAi ? "AI Search" : "Search") : (isAi ? "এআই খুঁজুন" : "খুঁজুন");
   }
 
   paintFromHash();
-  paintHeaderMeta();
-  paintVer();
-  syncSearchBarMode();
-  window.addEventListener("hashchange", paintFromHash);
+  applyLocale();
+  window.addEventListener("hashchange", function () { paintFromHash(); applyLocale(); });
 
   function pickEngine(el, eng) {
     SELECTED_ENGINE = eng;
@@ -407,7 +457,7 @@
       var p = document.createElement("p");
       p.className = "empty";
       p.id = "noSites";
-      p.textContent = "এখনো কোনো সাইট নেই। + চেপে যোগ করুন।";
+      p.textContent = IS_EN ? "No sites yet. Tap + to add one." : "এখনো কোনো সাইট নেই। + চেপে যোগ করুন।";
       box.appendChild(p);
     }
     for (var i = 0; i < items.length; i++) {
@@ -446,7 +496,7 @@
     plus.textContent = "+";
     var lbl = document.createElement("span");
     lbl.className = "nm";
-    lbl.textContent = "সাইট যোগ";
+    lbl.textContent = IS_EN ? "Add site" : "সাইট যোগ";
     add.appendChild(plus);
     add.appendChild(lbl);
     add.addEventListener("click", function () {
@@ -554,22 +604,22 @@
     var sh = document.createElement("div"); sh.className = "sheet";
     var h = document.createElement("h3"); h.textContent = nm ? nm.textContent : url; sh.appendChild(h);
     var hint = document.createElement("p");
-    hint.textContent = "চেপে ধরে টেনে সরান, অথবা এডিট/মুছুন"; sh.appendChild(hint);
-    sh.appendChild(sheetButton("এডিট করুন", "", function () {
+    hint.textContent = IS_EN ? "Hold & drag to reorder, or edit/remove" : "চেপে ধরে টেনে সরান, অথবা এডিট/মুছুন"; sh.appendChild(hint);
+    sh.appendChild(sheetButton(IS_EN ? "Edit" : "এডিট করুন", "", function () {
       closeTileMenu();
       if (window.BBHome && typeof window.BBHome.edit === "function") {
         try { window.BBHome.edit(url); } catch (e) { }
       }
     }));
-    sh.appendChild(sheetButton("হোম থেকে মুছুন", "danger", function () {
+    sh.appendChild(sheetButton(IS_EN ? "Remove from home" : "হোম থেকে মুছুন", "danger", function () {
       closeTileMenu();
       var ok = false;
-      try { ok = window.confirm("এই সাইটটা হোম থেকে সরাবেন?"); } catch (e) { ok = false; }
+      try { ok = window.confirm(IS_EN ? "Remove this site from home?" : "এই সাইটটা হোম থেকে সরাবেন?"); } catch (e) { ok = false; }
       if (ok && window.BBHome && typeof window.BBHome.remove === "function") {
         try { window.BBHome.remove(url); } catch (e) { }
       }
     }));
-    sh.appendChild(sheetButton("বাতিল", "cancel", closeTileMenu));
+    sh.appendChild(sheetButton(IS_EN ? "Cancel" : "বাতিল", "cancel", closeTileMenu));
     bg.appendChild(sh);
     bg.addEventListener("click", function (e) { if (e.target === bg) closeTileMenu(); });
     document.body.appendChild(bg); sheetBox = bg;

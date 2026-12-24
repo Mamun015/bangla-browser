@@ -36,7 +36,7 @@ android {
         targetSdk = 36
         versionCode = 212
         versionName = "2.1.2"
-        resourceConfigurations += listOf("bn")
+        resourceConfigurations += listOf("bn", "en")
         buildConfigField("boolean", "FDROID", fDroidBuild.toString())
     }
 

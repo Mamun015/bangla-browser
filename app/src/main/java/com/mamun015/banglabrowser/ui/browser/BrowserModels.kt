@@ -208,29 +208,29 @@ data class ReadAloudState(
 )
 
 enum class UserAgentPreset(val id: String, val label: String, val ua: String?) {
-    MOBILE("mobile", "Android Mobile (Default)", null),
+    MOBILE("mobile", "অ্যান্ড্রয়েড মোবাইল (ডিফল্ট)", null),
     DESKTOP(
         "desktop",
-        "Desktop Chrome (Linux)",
+        "ডেস্কটপ ক্রোম (লিনাক্স)",
         "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     ),
     TABLET(
         "tablet",
-        "Android Tablet",
+        "অ্যান্ড্রয়েড ট্যাবলেট",
         "Mozilla/5.0 (Linux; Android 14; Pixel Tablet) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     ),
     IPHONE(
         "iphone",
-        "iPhone Safari",
+        "আইফোন সাফারি",
         "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
     ),
-    CUSTOM("custom", "Custom User-Agent", null)
+    CUSTOM("custom", "কাস্টম ইউজার-এজেন্ট", null)
 }
 
 enum class OrientationMode(val id: String, val label: String, val androidOrientation: Int) {
-    AUTO("auto", "Auto-rotate", ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED),
-    PORTRAIT("portrait", "Portrait", ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT),
-    LANDSCAPE("landscape", "Landscape", ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
+    AUTO("auto", "অটো-রোটেট", ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED),
+    PORTRAIT("portrait", "পোর্ট্রেট (লম্বা)", ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT),
+    LANDSCAPE("landscape", "ল্যান্ডস্কেপ (আড়াআড়ি)", ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
 }
 
 enum class HideBarsMode(val id: String) {
@@ -246,41 +246,41 @@ enum class HideBarsMode(val id: String) {
 
 enum class MenuActionId(val defaultTitle: String) {
     // Page 1
-    AI_ASSISTANT("AI"),
-    NIGHT_MODE("Night mode"),
-    BOOKMARKS("Bookmarks"),
-    HISTORY("History"),
-    DOWNLOADS("Downloads"),
-    INCOGNITO("Incognito mode"),
-    SHARE("Share"),
-    DESKTOP_SITE("Desktop site"),
-    EXTENSIONS("Extensions"),
-    SETTINGS("Settings"),
+    AI_ASSISTANT("এআই"),
+    NIGHT_MODE("রাতের মোড"),
+    BOOKMARKS("বুকমার্ক"),
+    HISTORY("ইতিহাস"),
+    DOWNLOADS("ডাউনলোড"),
+    INCOGNITO("প্রাইভেট মোড"),
+    SHARE("শেয়ার"),
+    DESKTOP_SITE("ডেস্কটপ সাইট"),
+    EXTENSIONS("এক্সটেনশন"),
+    SETTINGS("সেটিংস"),
 
     // Page 2
-    ADD_BOOKMARK("Add bookmark"),
-    FIND_IN_PAGE("Find in page"),
-    SAVE_PAGE("Save"),
-    SAVED_PAGES("Saved pages"),
-    TRANSLATE("Translate"),
-    VIEW_SOURCE("View source"),
-    FULLSCREEN("Full-screen"),
-    SHOW_IMAGES("Show images"),
-    RESOURCE_SNIFFER("Resource sniffer"),
-    USER_AGENT("User-agent"),
-    NETWORK_LOG("Network log"),
+    ADD_BOOKMARK("বুকমার্ক যোগ"),
+    FIND_IN_PAGE("পেজে খুঁজুন"),
+    SAVE_PAGE("সেভ"),
+    SAVED_PAGES("সেভ করা পেজ"),
+    TRANSLATE("অনুবাদ"),
+    VIEW_SOURCE("সোর্স কোড"),
+    FULLSCREEN("ফুল-স্ক্রিন"),
+    SHOW_IMAGES("ছবি দেখান"),
+    RESOURCE_SNIFFER("মিডিয়া স্নিফার"),
+    USER_AGENT("ইউজার-এজেন্ট"),
+    NETWORK_LOG("নেটওয়ার্ক লগ"),
 
     // Page 3
-    SCAN_QR("Scan QR code"),
-    ADD_TO_HOME("Add to home screen"),
-    READ_ALOUD("Read aloud"),
-    ORIENTATION("Orientation"),
-    AD_BLOCKING("Ad blocking"),
-    MARK_AS_AD("Mark as ad"),
-    TEXT_SIZE("Text size"),
-    CLEAR_DATA("Clear data"),
-    DEFAULT_BROWSER("Default browser"),
-    CUSTOMIZE_MENU("Customize menu")
+    SCAN_QR("QR স্ক্যান"),
+    ADD_TO_HOME("হোমে যোগ"),
+    READ_ALOUD("পড়ে শোনান"),
+    ORIENTATION("স্ক্রিন ঘোরানো"),
+    AD_BLOCKING("অ্যাড ব্লক"),
+    MARK_AS_AD("বিজ্ঞাপন চিহ্নিত"),
+    TEXT_SIZE("লেখার আকার"),
+    CLEAR_DATA("ডেটা মুছুন"),
+    DEFAULT_BROWSER("ডিফল্ট ব্রাউজার"),
+    CUSTOMIZE_MENU("মেনু সাজান")
 }
 
 data class MenuConfigItem(

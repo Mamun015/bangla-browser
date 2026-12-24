@@ -186,11 +186,10 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
     companion object {
         const val HOME_ASSET = "file:///android_asset/home.html"
         const val MAX_TABS = 50
-        private const val SITES_REV = 5
+        private const val SITES_REV = 6
         private val OLD_SITE_URLS = setOf(
             "https://www.youtube.com",
             "https://en.m.wikipedia.org",
-            "https://www.bbc.com/bengali",
             "https://www.bbc.com/news"
         )
         private val TUBE_PKGS = arrayOf("com.bangla.tube", "com.skyble.tube", "com.skyble.tube.plugin")
@@ -2602,11 +2601,14 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         SavedSite("প্রথম আলো", "https://www.prothomalo.com"),
         SavedSite("বিডিনিউজ২৪", "https://bangla.bdnews24.com"),
         SavedSite("কালের কণ্ঠ", "https://www.kalerkantho.com"),
+        SavedSite("যুগান্তর", "https://www.jugantor.com"),
+        SavedSite("ইত্তেফাক", "https://www.ittefaq.com.bd"),
+        SavedSite("বাংলানিউজ২৪", "https://www.banglanews24.com"),
+        SavedSite("বিবিসি বাংলা", "https://www.bbc.com/bengali"),
         SavedSite("উইকিপিডিয়া বাংলা", "https://bn.m.wikipedia.org"),
         SavedSite("ইউটিউব", "https://m.youtube.com"),
         SavedSite("ফেসবুক", "https://m.facebook.com"),
-        SavedSite("জিমেইল", "https://mail.google.com"),
-        SavedSite("গুগল অনুবাদ", "https://translate.google.com")
+        SavedSite("জিমেইল", "https://mail.google.com")
     )
 
     private fun loadSitesList(): List<SavedSite> {
