@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copyright © 2026 Cryndal Software
+  Copyright © 2026 Bangla Browser (Mamun015)
 
   This Source Code Form is subject to the terms of the Mozilla Public
   License, v. 2.0. If a copy of the MPL was not distributed with this
   file, You can obtain one at https://mozilla.org/MPL/2.0/.
 -->
 <resources>
-    <string name="app_name">Cryndal Browser</string>
-    <string name="app_full_name">Cryndal Browser</string>
-    <string name="cd_back">Back</string>
-    <string name="cd_forward">Forward</string>
-    <string name="cd_home">Home</string>
-    <string name="cd_ai">AI Assistant</string>
-    <string name="cd_tabs">Tabs</string>
-    <string name="cd_menu">Menu</string>
-    <string name="cd_reload">Reload</string>
-    <string name="cd_stop">Stop loading</string>
-    <string name="cd_security">Site security</string>
-    <string name="cd_private_badge">Private tab</string>
-    <string name="cd_close">Close</string>
-    <string name="cd_clear">Clear</string>
-    <string name="cd_avatar">Profile photo</string>
-    <string name="cd_play_pause">Play or pause</string>
-    <string name="cd_rewind">Rewind 10 seconds</string>
-    <string name="cd_fast_forward">Forward 10 seconds</string>
-    <string name="cd_aspect">Aspect ratio</string>
-    <string name="cd_mute">Mute or unmute</string>
-    <string name="cd_audio_track">Audio track</string>
-    <string name="cd_speed">Playback speed</string>
-    <string name="cd_decoder">Decoder mode</string>
+    <string name="app_name">বাংলা ব্রাউজার</string>
+    <string name="app_full_name">বাংলা ব্রাউজার</string>
+    <string name="cd_back">পিছনে</string>
+    <string name="cd_forward">সামনে</string>
+    <string name="cd_home">হোম</string>
+    <string name="cd_ai">এআই সহকারী</string>
+    <string name="cd_tabs">ট্যাব</string>
+    <string name="cd_menu">মেনু</string>
+    <string name="cd_reload">রিলোড</string>
+    <string name="cd_stop">লোড বন্ধ করুন</string>
+    <string name="cd_security">সাইটের নিরাপত্তা</string>
+    <string name="cd_private_badge">প্রাইভেট ট্যাব</string>
+    <string name="cd_close">বন্ধ করুন</string>
+    <string name="cd_clear">মুছে ফেলুন</string>
+    <string name="cd_avatar">প্রোফাইল ছবি</string>
+    <string name="cd_play_pause">চালান বা বিরতি</string>
+    <string name="cd_rewind">১০ সেকেন্ড পিছনে</string>
+    <string name="cd_fast_forward">১০ সেকেন্ড সামনে</string>
+    <string name="cd_aspect">স্ক্রিন অনুপাত</string>
+    <string name="cd_mute">মিউট বা আওয়াজ</string>
+    <string name="cd_audio_track">অডিও ট্র্যাক</string>
+    <string name="cd_speed">গতি</string>
+    <string name="cd_decoder">ডিকোডার মোড</string>
 </resources>

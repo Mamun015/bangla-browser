@@ -1,13 +1,13 @@
 /*
- * Copyright © 2026 Cryndal Software
+ * Copyright © 2026 Bangla Browser (Mamun015)
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 (function () {
-  if (window.__cryndalShieldActive) return;
-  window.__cryndalShieldActive = true;
+  if (window.__bbShieldActive) return;
+  window.__bbShieldActive = true;
 
   var isCrossOriginFrame = false;
   try {
@@ -55,8 +55,8 @@
 
   // Neutralize common popunder/anti-adblock window property traps safely
   try {
-    if (!('__cryndalAdblockNoop' in window)) {
-      window.__cryndalAdblockNoop = true;
+    if (!('__bbAdblockNoop' in window)) {
+      window.__bbAdblockNoop = true;
       var noop = function () {};
       var fakeAdFlag = function () { return false; };
       ['popunder', 'betterJsPop'].forEach(function (name) {

@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copyright © 2026 Cryndal Software
+  Copyright © 2026 Bangla Browser (Mamun015)
   This Source Code Form is subject to the terms of the Mozilla Public License,
   v. 2.0. If a copy of the MPL was not distributed with this file, You can
   obtain one at https://mozilla.org/MPL/2.0/.
 
   The MPL-2.0 also grants the rights of the GNU GPL, LGPL and AGPL licences
   under its Secondary Licences terms. Distributed as is, without warranty.
-  Cryndal Software, the Cryndal name and the Cryndal logo are trademarks of
-  Cryndal Software.
+  Bangla Browser is maintained by Mamun015 under the MPL-2.0 license.
+  Bangla Browser.
 -->
 
 <resources>
-    <style name="Theme.CryndalBrowser" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/cryndal_bg_light</item>
+    <style name="Theme.BanglaBrowser" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bangla_bg_light</item>
     </style>
 
-    <style name="Theme.CryndalBrowser.Player" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.BanglaBrowser.Player" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">#000000</item>
         <item name="android:windowFullscreen">true</item>
     </style>

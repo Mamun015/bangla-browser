@@ -1,5 +1,5 @@
 /*
- * Copyright © 2026 Cryndal Software
+ * Copyright © 2026 Bangla Browser (Mamun015)
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -23,20 +23,20 @@ fun signingValue(envName: String, propertyName: String): String? =
     System.getenv(envName)?.takeIf { it.isNotBlank() }
         ?: localSigningProperties.getProperty(propertyName)?.takeIf { it.isNotBlank() }
 
-val releaseStorePath = signingValue("CRYNDAL_STORE_FILE", "storeFile")
+val releaseStorePath = signingValue("BANGLA_STORE_FILE", "storeFile")
 val fDroidBuild = providers.gradleProperty("fdroid").orNull?.toBoolean() ?: false
 
 android {
-    namespace = "com.cryndal.browser"
+    namespace = "com.mamun015.banglabrowser"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.cryndal.browser"
+        applicationId = "com.mamun015.banglabrowser"
         minSdk = 21
         targetSdk = 36
-        versionCode = 321
-        versionName = "3.2.1"
-        resourceConfigurations += listOf("en", "bn")
+        versionCode = 212
+        versionName = "2.1.2"
+        resourceConfigurations += listOf("bn")
         buildConfigField("boolean", "FDROID", fDroidBuild.toString())
     }
 
@@ -50,9 +50,9 @@ android {
         create("releaseConfig") {
             if (releaseStorePath != null) {
                 storeFile = rootProject.file(releaseStorePath)
-                storePassword = signingValue("CRYNDAL_STORE_PASSWORD", "storePassword")
-                keyAlias = signingValue("CRYNDAL_KEY_ALIAS", "keyAlias")
-                keyPassword = signingValue("CRYNDAL_KEY_PASSWORD", "keyPassword")
+                storePassword = signingValue("BANGLA_STORE_PASSWORD", "storePassword")
+                keyAlias = signingValue("BANGLA_KEY_ALIAS", "keyAlias")
+                keyPassword = signingValue("BANGLA_KEY_PASSWORD", "keyPassword")
             }
         }
     }

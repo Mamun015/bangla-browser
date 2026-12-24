@@ -1,5 +1,5 @@
 /*
- * Copyright © 2026 Cryndal Software
+ * Copyright © 2026 Bangla Browser (Mamun015)
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -7,11 +7,11 @@
  *
  * The MPL-2.0 also grants the rights of the GNU GPL, LGPL and AGPL
  * licences under its Secondary Licences terms. Distributed as is,
- * without warranty of any kind. Cryndal Software, the Cryndal name and
- * the Cryndal logo are trademarks of Cryndal Software.
+ * without warranty of any kind. Bangla Browser is maintained by
+ * Mamun015 under the MPL-2.0 license. Bangla Browser.
  */
 
-/* Cryndal Browser — পেজে ভিডিও চলা শুরু হলে বা ফুলস্ক্রিন হলে অ্যাপের নিজের প্লেয়ারে নিয়ে যায়। */
+/* Bangla Browser — পেজে ভিডিও চলা শুরু হলে বা ফুলস্ক্রিন হলে অ্যাপের নিজের প্লেয়ারে নিয়ে যায়। */
 (function () {
   if (window.__bbPlayerOn) {
     if (window.__bbScanVideos && !window.__bbPlayerDisabled) window.__bbScanVideos();

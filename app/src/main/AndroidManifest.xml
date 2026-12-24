@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copyright © 2026 Cryndal Software
+  Copyright © 2026 Bangla Browser (Mamun015)
 
   This Source Code Form is subject to the terms of the Mozilla Public
   License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -19,7 +19,7 @@
         android:maxSdkVersion="28" />
 
     <queries>
-        <package android:name="com.cryndal.tube" />
+        <package android:name="com.bangla.tube" />
         <package android:name="com.skyble.tube" />
         <package android:name="com.skyble.tube.plugin" />
         <package android:name="com.dv.adm" />
@@ -37,7 +37,7 @@
     </queries>
 
     <application
-        android:name=".CryndalApp"
+        android:name=".BanglaBrowserApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -47,7 +47,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.CryndalBrowser"
+        android:theme="@style/Theme.BanglaBrowser"
         android:usesCleartextTraffic="true">
 
         <activity
@@ -86,7 +86,7 @@
             android:launchMode="singleTop"
             android:screenOrientation="sensor"
             android:supportsPictureInPicture="true"
-            android:theme="@style/Theme.CryndalBrowser.Player" />
+            android:theme="@style/Theme.BanglaBrowser.Player" />
 
         <provider
             android:name=".core.ApkProvider"
@@ -103,7 +103,7 @@
             android:name=".media.DownloadInbox"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.cryndal.browser.DOWNLOAD_DONE" />
+                <action android:name="com.mamun015.banglabrowser.DOWNLOAD_DONE" />
             </intent-filter>
         </receiver>
     </application>

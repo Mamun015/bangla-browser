@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright © 2026 Cryndal Software
+# Copyright © 2026 Bangla Browser (Mamun015)
 #
 # This Source Code Form is subject to the terms of the Mozilla Public License,
 # v. 2.0. If a copy of the MPL was not distributed with this file, You can
@@ -7,15 +7,15 @@
 #
 # The MPL-2.0 also grants the rights of the GNU GPL, LGPL and AGPL licences
 # under its Secondary Licences terms. Distributed as is, without warranty.
-# Cryndal Software, the Cryndal name and the Cryndal logo are trademarks of
-# Cryndal Software.
+# Bangla Browser is maintained by Mamun015 under the MPL-2.0 license.
+# Bangla Browser.
 
-# Prepend the Cryndal Software MPL-2.0 header to source files.
+# Prepend the Bangla Browser MPL-2.0 header to source files.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
 YEAR=2026
-HOLDER="Copyright © $YEAR Cryndal Software"
+HOLDER="Copyright © $YEAR Bangla Browser"
 
 read -r -d '' BLOCK <<EOF
 /*
@@ -27,8 +27,8 @@ read -r -d '' BLOCK <<EOF
  *
  * The MPL-2.0 also grants the rights of the GNU GPL, LGPL and AGPL
  * licences under its Secondary Licences terms. Distributed as is,
- * without warranty of any kind. Cryndal Software, the Cryndal name and
- * the Cryndal logo are trademarks of Cryndal Software.
+ * without warranty of any kind. Bangla Browser is maintained by
+ * Mamun015 under the MPL-2.0 license. Bangla Browser.
  */
 EOF
 
@@ -40,8 +40,8 @@ XMLHDR='<!--
 
   The MPL-2.0 also grants the rights of the GNU GPL, LGPL and AGPL licences
   under its Secondary Licences terms. Distributed as is, without warranty.
-  Cryndal Software, the Cryndal name and the Cryndal logo are trademarks of
-  Cryndal Software.
+  Bangla Browser is maintained by Mamun015 under the MPL-2.0 license.
+  Bangla Browser.
 -->'
 
 HASHHDR="# $HOLDER
@@ -52,8 +52,8 @@ HASHHDR="# $HOLDER
 #
 # The MPL-2.0 also grants the rights of the GNU GPL, LGPL and AGPL licences
 # under its Secondary Licences terms. Distributed as is, without warranty.
-# Cryndal Software, the Cryndal name and the Cryndal logo are trademarks of
-# Cryndal Software."
+# Bangla Browser is maintained by Mamun015 under the MPL-2.0 license.
+# Bangla Browser."
 
 count=0
 added=0

@@ -1,122 +1,72 @@
 <div align="center">
 
-<img src="docs/icon.png" width="104" alt="Bangla Browser app icon">
+<img src="docs/icon.png" width="104" alt="বাংলা ব্রাউজার আইকন">
 
 # বাংলা ব্রাউজার · Bangla Browser
 
-**A fast, light Android browser with a full Bengali interface — every English page turns into Bengali by itself, and the address bar suggests what you are about to type.**
-WebView based. No ads. No tracking. About 175 KB.
+**বাংলা ভাষাভাষী মানুষের জন্য তৈরি দ্রুত, নিরাপদ ও আধুনিক ওপেন-সোর্স অ্যান্ড্রয়েড ব্রাউজার — ইংরেজিসহ যেকোনো বিদেশি ওয়েবপেজ নিজে থেকেই সাবলীল বাংলায় অনুবাদ হয়।**
+সম্পূর্ণ বাংলা ইন্টারফেস · বিজ্ঞাপন ও ট্র্যাকার ব্লক · বিল্ট-ইন ভিডিও প্লেয়ার ও ডাউনলোডার · এআই সহকারী · পাসওয়ার্ড ভল্ট · এক্সটেনশন।
 
-[**⬇ Download APK**](https://github.com/Mamun015/bangla-browser/releases/latest) ·
-[Website](https://mamun015.github.io/bangla-browser/) ·
-[Features](#features) ·
-[Install](#install) ·
-[Build](#build-from-source)
+[**⬇ সর্বশেষ APK ডাউনলোড**](https://github.com/Mamun015/bangla-browser/releases/latest) ·
+[ওয়েবসাইট](https://mamun015.github.io/bangla-browser/) ·
+[ফিচারসমূহ](#features) ·
+[ইনস্টল](#install) ·
+[বিল্ড](#build-from-source)
 
-![Android 5.0+](https://img.shields.io/badge/Android-5.0%2B-3ddc84?logo=android&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.0.1-006a4e)
-![License](https://img.shields.io/badge/license-MPL--2.0-blue)
-![Size](https://img.shields.io/badge/APK-175%20KB-lightgrey)
+![Android 5.0+](https://img.shields.io/badge/Android-5.0%2B-006A4E?logo=android&logoColor=white)
+![Version](https://img.shields.io/badge/version-2.1.2-006A4E)
+![License](https://img.shields.io/badge/license-MPL--2.0-D62839)
+![Language](https://img.shields.io/badge/UI-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-006A4E)
 
 </div>
 
-![Bangla Browser screenshots](docs/screenshot.png)
+## কেন বাংলা ব্রাউজার আলাদা
 
-বাংলা ভাষার জন্য বানানো একটি ছোট আর দ্রুত অ্যান্ড্রয়েড ব্রাউজার। পুরো ইন্টারফেস বাংলায়, বিজ্ঞাপন নেই, ট্র্যাকিং নেই। ট্যাব, বুকমার্ক, ইতিহাস, রাতের মোড — দৈনন্দিন ব্রাউজিংয়ের যা দরকার, সব একসাথে।
+বাংলা ব্রাউজার এখন একটি পূর্ণাঙ্গ আধুনিক ব্রাউজার যেখানে সম্পূর্ণ ইন্টারফেস **শুধুমাত্র বাংলা ভাষায়** সাজানো হয়েছে, যাতে যেকোনো বাংলা ভাষাভাষী ব্যবহারকারী সহজে ও স্বাচ্ছন্দ্যে ইন্টারনেট ব্যবহার করতে পারেন।
 
-**English:** Bangla Browser (বাংলা ব্রাউজার) is a free, open source Bengali browser for Android. It translates any English page into Bengali automatically, suggests searches in the address bar, and blocks ad and popup hijacks. WebView based, about 175 KB, MPL-2.0.
+## <a id="features"></a>সম্পূর্ণ ফিচার তালিকা
 
-Website: **https://mamun015.github.io/bangla-browser/** · Latest APK: [Releases](https://github.com/Mamun015/bangla-browser/releases/latest)
-
-## যা এই ব্রাউজারটাকে আলাদা করে
-
-| | |
+| ফিচার | বিবরণ |
 |---|---|
-| **🅰️ অটো বাংলা অনুবাদ** | যেকোনো ইংরেজি পেজ খুললেই লেখা নিজে থেকেই বাংলায় বদলে যায়, আলাদা অ্যাপ বা এক্সটেনশন ছাড়াই। ডিফল্টে চালু, মেনু বা সেটিংস থেকে এক ট্যাপে বন্ধ। |
-| **🇧🇩 পুরো ইন্টারফেস বাংলায়** | মেনু, সেটিংস, বার্তা, হোম পেজ — সব বাংলায়। বয়স্ক বা ইংরেজিতে অনভ্যস্ত ব্যবহারকারীরাও চালাতে পারেন। |
-| **🪶 মাত্র ১৭৫ কিলোবাইট** | Chrome বা Firefox-এর চেয়ে বহুগুণ ছোট, তাই পুরোনো আর কম মেমরির ফোনেও দ্রুত চলে। ইনস্টল করতেও জায়গা লাগে না। |
-| **📵 বিজ্ঞাপন নেই, ট্র্যাকিং নেই** | কোনো অ্যানালিটিক্স, কোনো ইন-অ্যাপ কেনাকাটা, কোনো অ্যাকাউন্ট লাগে না। |
-| **🧩 প্রিয় সাইট এডিটর** | হোম পেজের সাইটের তালিকা নিজের মতো সাজানো যায়, প্রতিটার আসল আইকনসহ। |
-| **🔎 সার্চ সাজেশন** | অ্যাড্রেস বারে লিখতে শুরু করলেই গুগলের আসল সাজেশন, সাথে আগে দেখা সাইট ও বুকমার্ক — এক ট্যাপে সেই পেজ বা সার্চ। |
-| **🛡️ বিজ্ঞাপনের পাতা ব্লক** | বিজ্ঞাপনী ঠিকানা (googleadservices, doubleclick ইত্যাদি) পেজ হিসেবে খোলে না, ট্যাবও দখল করতে পারে না; আটকে গেলে অ্যাপ আগের পেজে ফিরে আসে। |
-| **🔓 MPL-2.0 ওপেন সোর্স** | পুরো কোড GitHub-এ। রিভিউ করা যায়, নিজে বিল্ড করা যায়। |
+| **🇧🇩 সম্পূর্ণ বাংলা ইন্টারফেস** | হোম পেজ, মেনু, সেটিংস, নোটিফিকেশন, ডায়ালগ ও টুলস — A থেকে Z সবকিছু বাংলায়। অপ্রয়োজনীয় অন্য ভাষা বাদ দিয়ে অ্যাপটি হালকা রাখা হয়েছে। |
+| **🅰️ উন্নত অটো বাংলা অনুবাদ** | ইংরেজিসহ বাংলা ছাড়া যেকোনো ভাষার ওয়েবপেজ খুললেই স্বয়ংক্রিয়ভাবে বাংলায় অনুবাদ হয়। ডাইনামিক/স্ক্রল হওয়া লেখা ও SPA পেজেও কাজ করে; এক ট্যাপে মূল পেজে ফেরা যায়। |
+| **🎨 সোনার বাংলা ডিজাইন ও ডার্ক মোড** | সবুজ ও লাল সূর্যের অনুপ্রেরণায় তৈরি নতুন আধুনিক UI, ফ্লোটিং বটম ডক, লাইট/ডার্ক/সিস্টেম/ফোর্স-ডার্ক ও আই-কেয়ার ফিল্টার। |
+| **🛡️ বিজ্ঞাপন ও ট্র্যাকার ব্লক** | বিল্ট-ইন হোস্ট ও কসমেটিক ফিল্টার, পপআপ ব্লকার, ক্লিন লিংক কপি এবং কাস্টম অ্যাড-ব্লক নিয়ম। |
+| **📑 ট্যাব ও প্রাইভেট ব্রাউজিং** | ৫০টি পর্যন্ত ট্যাব, ট্যাব সুইচার, বন্ধ ট্যাব ফিরিয়ে আনা (Undo) এবং ইতিহাসবিহীন প্রাইভেট ট্যাব। |
+| **🤖 এআই সহকারী (AI Assistant)** | বিল্ট-ইন এআই চ্যাট, ওয়েবপেজ সারাংশ, ছবি ও ফাইল বিশ্লেষণ এবং নিজস্ব API কী ব্যবহারের সুবিধা (OpenAI, OpenRouter, Gemini ইত্যাদি)। |
+| **🎬 বিল্ট-ইন মিডিয়া প্লেয়ার ও ডাউনলোডার** | ExoPlayer ভিত্তিক ভিডিও প্লেয়ার (PiP, স্পিড, অডিও ট্র্যাক, হার্ডওয়্যার/সফটওয়্যার ডিকোডার), মিডিয়া স্নিফার, ব্যাকগ্রাউন্ড ডাউনলোড ম্যানেজার ও অডিও-ভিডিও মাক্সিং। |
+| **🔐 এনক্রিপ্টেড পাসওয়ার্ড ভল্ট ও ব্যাকআপ** | বায়োমেট্রিক/ফোন লক সুরক্ষিত পাসওয়ার্ড সংরক্ষণ, অটোফিল, Chrome থেকে ইম্পোর্ট এবং পাসফ্রেজ এনক্রিপ্টেড সম্পূর্ণ ব্যাকআপ/রিস্টোর। |
+| **🧩 ইউজারস্ক্রিপ্ট এক্সটেনশন** | নিজস্ব ইউজারস্ক্রিপ্ট, কুকি ব্যানার ব্লকার, কপি-আনলক ও YouTube এনহান্সার। |
+| **📖 রিডার মোড ও জোরে পড়া (Read Aloud)** | ঝামেলামুক্ত আর্টিকেল পড়া, ফন্ট সাইজ নিয়ন্ত্রণ, অফলাইন পেজ সেভ, স্ক্রিনশট, পেজ ইনস্পেক্টর ও QR কোড শেয়ার। |
+| **🔎 স্মার্ট হোম পেজ ও সার্চ** | লাইভ বাংলা শুভেচ্ছা ও তারিখ, গুগল এআই/গুগল/ডাকডাকগো/ইউটিউব/উইকিপিডিয়া বাংলা সার্চ এবং ড্র্যাগ-অ্যান্ড-ড্রপ প্রিয় সাইট গ্রিড। |
+| **🔄 গিটহাব থেকে অটো আপডেট** | সরাসরি `Mamun015/bangla-browser` রিলিজ থেকে নতুন সংস্করণ চেক ও ইনস্টল। |
+| **🪶 হালকা ও দ্রুত** | অপ্রয়োজনীয় ভাষা প্যাক ও অতিরিক্ত ফন্ট সরিয়ে APK সাইজ যতটা সম্ভব ছোট রাখা হয়েছে (R8 minification ও resource shrinking সহ)। |
 
-## Features
+## <a id="install"></a>ইনস্টল
 
-| | |
-|---|---|
-| **বাংলা ইন্টারফেস** | Every button, menu and message is in Bengali. |
-| **Auto Bengali translation** | Any English page is translated into Bengali automatically, in place, as the text appears. On by default; one tap turns it off in the menu or in Settings. |
-| **Tabs** | Up to 32 tabs with a Chrome style switcher and a tab counter in the toolbar. |
-| **Edge style menu** | A bottom sheet with new tab, bookmarks, history, downloads, share, desktop site and dark mode. |
-| **Search built in** | Type a word to search Google, DuckDuckGo or Bing; type an address to open the site. |
-| **Address bar suggestions** | While you type, a list appears with live Google suggestions plus matching pages from your history and bookmarks. Debounced (220 ms) so it does not hit the network on every keystroke. |
-| **Ad and popup blocking** | Ad and tracking hosts (googleadservices, doubleclick, googlesyndication, taboola and more) never open as pages; window.open popups cannot take over the current tab, and a failed ad navigation returns to the last good page. |
-| **Network check** | Menu → Network check shows the Android and WebView versions and the result of a direct connection to a few test sites, so a broken page can be diagnosed from a screenshot. |
-| **Bookmarks & history** | Saved locally; history opens full screen with the real site icon and a short name for every page. |
-| **Dark mode** | Full dark theme, including the built-in home page. |
-| **Downloads & uploads** | Built-in downloader with cookies and user agent, live progress (size, percent, speed, remaining) and a cancel button. File picker for uploads. |
-| **Session restore** | Reopen the app and your tabs are still there. |
-| **Favourite sites** | The home page grid is editable: add, remove and reorder sites, with their own icons. |
-| **Settings** | Search engine, text size, JavaScript, images, link in new tab, default browser, clear history, bookmarks, cookies, cache and all data. |
+1. [সর্বশেষ রিলিজ](https://github.com/Mamun015/bangla-browser/releases/latest) থেকে APK ডাউনলোড করুন।
+2. ডাউনলোড করা ফাইলে ট্যাপ করে ইনস্টল করুন।
+3. প্রয়োজনে "Unknown sources" অনুমতি দিন।
 
-## Install
+প্রয়োজনীয়তা: Android 5.0 (API 21) বা তার পরবর্তী সংস্করণ।
 
-1. Download **[BanglaBrowser-2.0.1.apk](https://github.com/Mamun015/bangla-browser/releases/latest)**.
-2. Tap the file in your phone's Downloads folder.
-3. Allow installs from this source when Android asks, then tap **Install**.
-
-The APK is signed with a self-generated key, so Android shows the usual "unknown source" warning. Updates install over older versions and keep your bookmarks and history.
-
-Requirements: Android 5.0 (API 21) or newer.
-
-## Screenshots
-
-The image at the top shows the home page, the bottom menu, settings and the About dialog. Open [`docs/preview.html`](docs/preview.html) for the full-size mockup.
-
-## Build from source
-
-No Gradle and no Android Studio. A shell script compiles, dexes, aligns and signs the APK with the standard Android build tools.
-
-Requirements:
-
-- JDK 17
-- Android SDK build-tools (`aapt`, `zipalign`, `apksigner`)
-- `sdk/android.jar` (API 33) and `sdk/r8.jar` in the project folder
+## <a id="build-from-source"></a>সোর্স থেকে বিল্ড
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64 bash build.sh
+./gradlew assembleDebug
 ```
 
-Output: `BanglaBrowser-2.0.1.apk`. See [BUILD.md](BUILD.md) for details. The signing keys are kept outside the repository; build with `UNSIGNED=1` for a fork.
+রিলিজ বিল্ডের জন্য:
+```bash
+./gradlew assembleRelease
+```
 
-## FAQ
+## লাইসেন্স
 
-**Is it free?** Yes. Open source under MPL-2.0, no ads, no in-app purchases.
-
-**Does it collect data?** No analytics or tracking. Bookmarks, history and settings stay on the device.
-
-**Will I lose my data when updating?** No. Install the new APK over the old one; bookmarks, history and settings are kept.
-
-**Why does Android warn about the installer?** The app is signed outside the Play Store. Tap "Install anyway" / allow the source once.
-
-**Can I use it on Android 5?** Yes, Android 5.0 and newer.
-
-## License
-
-[Mozilla Public License 2.0](LICENSE).
-
-In short: anyone may use, change and share the code. If you modify a file and
-distribute it, that file stays under the MPL, so nobody can take this code and
-close it. The name and icon are separate; see [TRADEMARK.md](TRADEMARK.md).
-
-Versions released before 1.1.02 (1.0, 1.1, 1.1.01) were published under the MIT
-license and stay under it.
+[Mozilla Public License 2.0 (MPL-2.0)](LICENSE)।
 
 <div align="center">
 
-Made by [Mamun (@Mamun015)](https://github.com/Mamun015)
-
-**Made in Bangladesh** 🇧🇩
+তৈরি করেছেন: [Mamun (@Mamun015)](https://github.com/Mamun015)
 
 </div>

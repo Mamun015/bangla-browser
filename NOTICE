@@ -1,10 +1,9 @@
-বাংলা ব্রাউজার · Bangla Browser
-Copyright (c) 2026 Mamun
-https://github.com/mamun0937/bangla-browser
+# Bangla Browser Notice
 
-This Source Code Form is subject to the terms of the Mozilla Public
-License, v. 2.0. If a copy of the MPL was not distributed with this
-file, You can obtain one at https://mozilla.org/MPL/2.0/.
+Bangla Browser (বাংলা ব্রাউজার) is open source software distributed under the Mozilla Public License, v. 2.0 (MPL-2.0).
 
-The name "বাংলা ব্রাউজার" / "Bangla Browser" and the app icon are not
-covered by the MPL. See TRADEMARK.md.
+Repository: https://github.com/Mamun015/bangla-browser
+Website: https://mamun015.github.io/bangla-browser/
+Maintainer: Mamun (@Mamun015)
+
+Uses AndroidX, Jetpack Compose, Media3 ExoPlayer, and ZXing Core under their respective open-source licenses.
