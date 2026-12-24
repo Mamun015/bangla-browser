@@ -1,8 +1,17 @@
 build/
 sdk/
+out/
+.gradle/
 *.apk
 keystore.jks
 *.jks
 .DS_Store
 *.idsig
 *.apk.idsig
+plugin/build/
+# Key material — never commit
+*.properties
+!gradle.properties
+!gradle/wrapper/gradle-wrapper.properties
+keystore.properties
+lineage.bin
